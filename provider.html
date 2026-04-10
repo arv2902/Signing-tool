@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Provider | Ayonic Berlin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.3s ease; }
+        .service-check:checked + label { border-color: #2563eb; background: #eff6ff; }
+        .service-check:checked + label .check-icon { display: flex; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+
+    <!-- Nav -->
+    <nav class="bg-white shadow-sm w-full top-0 z-50 sticky">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="/landing" class="text-2xl font-extrabold text-blue-600 tracking-tight">Ayonic.</a>
+                <div>
+                    <a href="/landing" class="text-gray-600 hover:text-blue-600 px-3 py-2 font-semibold">← Back</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 max-w-2xl mx-auto w-full px-4 py-10">
+
+        <!-- Application Form -->
+        <div id="formSection" class="fade-in">
+            <div class="text-center mb-10">
+                <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <span class="text-3xl">🤝</span>
+                </div>
+                <h1 class="text-3xl font-extrabold mb-2">Join the Ayonic Team</h1>
+                <p class="text-gray-500 max-w-md mx-auto">Earn great money on your own schedule. We're looking for skilled, reliable professionals across Berlin.</p>
+            </div>
+
+            <!-- Benefits -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+                <div class="bg-white rounded-xl p-5 border border-gray-100 text-center">
+                    <div class="text-2xl mb-2">💸</div>
+                    <p class="font-bold text-sm">Competitive Pay</p>
+                    <p class="text-gray-400 text-xs mt-1">Earn €20–50/hr</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 border border-gray-100 text-center">
+                    <div class="text-2xl mb-2">📅</div>
+                    <p class="font-bold text-sm">Flexible Schedule</p>
+                    <p class="text-gray-400 text-xs mt-1">Work when you want</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 border border-gray-100 text-center">
+                    <div class="text-2xl mb-2">📈</div>
+                    <p class="font-bold text-sm">Steady Clients</p>
+                    <p class="text-gray-400 text-xs mt-1">We send jobs to you</p>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                <h2 class="text-lg font-bold mb-6">Your Application</h2>
+                <div class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name *</label>
+                            <input type="text" id="provName" placeholder="e.g. Max Müller" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Phone *</label>
+                            <input type="tel" id="provPhone" placeholder="+49 170 1234567" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Email *</label>
+                        <input type="email" id="provEmail" placeholder="max@example.com" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Neighborhood *</label>
+                        <select id="provNeighborhood" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition bg-white">
+                            <option value="">Where are you based?</option>
+                            <option>Mitte</option>
+                            <option>Kreuzberg</option>
+                            <option>Friedrichshain</option>
+                            <option>Prenzlauer Berg</option>
+                            <option>Neukölln</option>
+                            <option>Charlottenburg</option>
+                            <option>Schöneberg</option>
+                            <option>Wedding</option>
+                            <option>Tempelhof</option>
+                            <option>Steglitz</option>
+                            <option>Lichtenberg</option>
+                            <option>Pankow</option>
+                            <option>Spandau</option>
+                            <option>Reinickendorf</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Service Categories -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-3">Services You Offer *</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <input type="checkbox" id="svcClean" value="Home Cleaning" class="service-check hidden peer">
+                                <label for="svcClean" class="flex items-center gap-3 border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-blue-300 transition peer-checked:border-blue-600 peer-checked:bg-blue-50">
+                                    <span class="text-2xl">🧹</span>
+                                    <span class="font-semibold text-sm">Cleaning</span>
+                                </label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="svcHandy" value="Handyman" class="service-check hidden peer">
+                                <label for="svcHandy" class="flex items-center gap-3 border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-blue-300 transition peer-checked:border-blue-600 peer-checked:bg-blue-50">
+                                    <span class="text-2xl">🔨</span>
+                                    <span class="font-semibold text-sm">Handyman</span>
+                                </label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="svcPlumb" value="Plumbing & Electrical" class="service-check hidden peer">
+                                <label for="svcPlumb" class="flex items-center gap-3 border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-blue-300 transition peer-checked:border-blue-600 peer-checked:bg-blue-50">
+                                    <span class="text-2xl">🚰</span>
+                                    <span class="font-semibold text-sm">Plumbing</span>
+                                </label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="svcMove" value="Moving Help" class="service-check hidden peer">
+                                <label for="svcMove" class="flex items-center gap-3 border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-blue-300 transition peer-checked:border-blue-600 peer-checked:bg-blue-50">
+                                    <span class="text-2xl">📦</span>
+                                    <span class="font-semibold text-sm">Moving</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Experience *</label>
+                        <select id="provExperience" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition bg-white">
+                            <option value="">How long have you been doing this?</option>
+                            <option>Less than 1 year</option>
+                            <option>1–3 years</option>
+                            <option>3–5 years</option>
+                            <option>5+ years</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Why do you want to join Ayonic?</label>
+                        <textarea id="provBio" rows="3" placeholder="Tell us a bit about yourself and why you'd be a great fit…" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition resize-none"></textarea>
+                    </div>
+                </div>
+
+                <button onclick="submitApplication()" id="submitBtn" class="w-full mt-8 bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 shadow-lg transition">
+                    Submit Application →
+                </button>
+                <p class="text-xs text-gray-400 text-center mt-3">We'll review your application and get back to you within 48 hours.</p>
+            </div>
+        </div>
+
+        <!-- Success -->
+        <div id="successSection" class="hidden fade-in">
+            <div class="text-center py-16">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h2 class="text-3xl font-extrabold mb-3">Application Submitted! 🎉</h2>
+                <p class="text-gray-500 mb-6 max-w-md mx-auto">Thank you for applying. Our team will review your application and reach out within 48 hours.</p>
+                <div class="bg-blue-50 rounded-2xl p-6 max-w-sm mx-auto mb-8">
+                    <p class="text-sm text-blue-600 font-semibold mb-1">Application Reference</p>
+                    <p class="text-2xl font-extrabold text-blue-700" id="appRef">—</p>
+                </div>
+                <a href="/landing" class="inline-block bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 shadow-lg transition">Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center text-sm mt-auto">
+        <p>© 2024 Ayonic Berlin. All rights reserved.</p>
+    </footer>
+
+    <script>
+        async function submitApplication() {
+            const name = document.getElementById('provName').value.trim();
+            const email = document.getElementById('provEmail').value.trim();
+            const phone = document.getElementById('provPhone').value.trim();
+            const neighborhood = document.getElementById('provNeighborhood').value;
+            const experience = document.getElementById('provExperience').value;
+            const bio = document.getElementById('provBio').value.trim();
+
+            const services = [];
+            document.querySelectorAll('.service-check:checked').forEach(cb => services.push(cb.value));
+
+            if (!name || !email || !phone || !neighborhood || !experience || services.length === 0) {
+                alert('Please fill in all required fields and select at least one service.');
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Submitting…';
+
+            try {
+                const res = await fetch('/api/providers/apply', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone, neighborhood, services, experience, bio, timestamp: new Date().toISOString() })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Failed');
+                document.getElementById('appRef').textContent = data.reference;
+                document.getElementById('formSection').classList.add('hidden');
+                document.getElementById('successSection').classList.remove('hidden');
+            } catch (err) {
+                alert('Something went wrong: ' + err.message);
+                btn.disabled = false;
+                btn.textContent = 'Submit Application →';
+            }
+        }
+    </script>
+</body>
+</html>

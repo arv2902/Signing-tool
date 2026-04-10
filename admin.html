@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ayonic — Admin Dashboard</title>
+    <meta name="description" content="Ayonic admin dashboard — view and download all signed agreements." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: hsl(250, 70%, 56%);
+            --primary-light: hsl(250, 80%, 96%);
+            --primary-dark: hsl(250, 65%, 42%);
+            --success: hsl(152, 60%, 46%);
+            --success-light: hsl(152, 60%, 94%);
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 12px 40px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.06);
+            --ease: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background shapes */
+        .bg-shapes {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 500px;
+            height: 500px;
+            background: hsla(250, 80%, 70%, 0.25);
+            top: -120px;
+            right: -100px;
+        }
+
+        .shape-2 {
+            width: 400px;
+            height: 400px;
+            background: hsla(280, 70%, 65%, 0.2);
+            bottom: -80px;
+            left: -80px;
+            animation-delay: -7s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(-20px, 40px) scale(0.95);
+            }
+        }
+
+        /* Layout */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+
+        /* Header */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-badge {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px hsla(250, 80%, 56%, 0.3);
+        }
+
+        .page-header h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .page-header .subtitle {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin-top: 2px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 200ms var(--ease);
+            font-family: inherit;
+        }
+
+        .btn-back:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 160px;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-100);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 4px;
+        }
+
+        /* Table Card */
+        .table-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--gray-100);
+            overflow: hidden;
+            animation: fadeIn 0.5s var(--ease) both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .table-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 28px;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .table-card-header h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            border-radius: 100px;
+            background: var(--success-light);
+            color: var(--success);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+
+        /* Table */
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            padding: 14px 28px;
+            text-align: left;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background: var(--gray-50);
+            border-bottom: 1px solid var(--gray-100);
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            transition: background 150ms var(--ease);
+            cursor: pointer;
+        }
+
+        tbody tr:hover {
+            background: var(--primary-light);
+        }
+
+        tbody td {
+            padding: 16px 28px;
+            font-size: 0.84rem;
+            color: var(--gray-700);
+            border-bottom: 1px solid var(--gray-100);
+            white-space: nowrap;
+        }
+
+        .provider-id {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .ip-cell {
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray-400);
+        }
+
+        .empty-state svg {
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.25s var(--ease);
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            max-width: 600px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: scaleIn 0.3s var(--ease);
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 28px;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .modal-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .btn-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: var(--gray-100);
+            color: var(--gray-500);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 200ms var(--ease);
+            font-size: 1.2rem;
+        }
+
+        .btn-close:hover {
+            background: var(--gray-200);
+            color: var(--gray-800);
+        }
+
+        .modal-body {
+            padding: 24px 28px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {}
+
+        .detail-item .label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+
+        .detail-item .value {
+            font-size: 0.88rem;
+            color: var(--gray-800);
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .signature-preview {
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .signature-preview .label {
+            margin-bottom: 12px;
+        }
+
+        .signature-preview img {
+            max-width: 300px;
+            width: 100%;
+            border-radius: var(--radius-sm);
+        }
+
+        .user-agent-box {
+            background: var(--gray-50);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            font-size: 0.78rem;
+            color: var(--gray-500);
+            word-break: break-all;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .stats-row {
+                flex-direction: column;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            thead th,
+            tbody td {
+                padding: 12px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="page-header">
+            <div class="header-left">
+                <div class="header-badge">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                        <line x1="8" y1="21" x2="16" y2="21" />
+                        <line x1="12" y1="17" x2="12" y2="21" />
+                    </svg>
+                </div>
+                <div>
+                    <h1>Signed Agreements</h1>
+                    <p class="subtitle">Admin Dashboard</p>
+                </div>
+            </div>
+            <a href="/" class="btn-back">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12" />
+                    <polyline points="12 19 5 12 12 5" />
+                </svg>
+                Back to Agreement
+            </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-value" id="totalCount">—</div>
+                <div class="stat-label">Total Signed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="latestDate">—</div>
+                <div class="stat-label">Latest Signature</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="agreementVersion">v1.0</div>
+                <div class="stat-label">Agreement Version</div>
+            </div>
+        </div>
+
+        <!-- Document Management -->
+        <div class="table-card" style="margin-bottom:24px;">
+            <div class="table-card-header">
+                <h2>📄 Document Management</h2>
+                <span class="badge" id="docCount"><span class="badge-dot"></span> 0 docs</span>
+            </div>
+            <div style="padding:24px 28px;">
+                <div id="dropZone"
+                    style="border:2px dashed var(--gray-300);border-radius:var(--radius-md);padding:32px 20px;text-align:center;cursor:pointer;transition:all 200ms var(--ease);background:var(--gray-50);"
+                    onclick="document.getElementById('fileInput').click()">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)"
+                        stroke-width="1.5">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    <p style="font-size:0.88rem;color:var(--gray-500);font-weight:500;">Click or drag &amp; drop PDF
+                        files here</p>
+                    <p style="font-size:0.75rem;color:var(--gray-400);margin-top:4px;">Max 20MB per file · PDF only</p>
+                    <input type="file" id="fileInput" accept=".pdf" multiple hidden />
+                </div>
+                <div id="docList" style="margin-top:16px;"></div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-card">
+            <div class="table-card-header">
+                <h2>All Signed Agreements</h2>
+                <div class="badge" id="liveBadge"><span class="badge-dot"></span> Live</div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Provider ID</th>
+                            <th>Full Name</th>
+                            <th>Signed At (UTC)</th>
+                            <th>IP Address</th>
+                            <th>Version</th>
+                            <th>Download</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="12" y1="8" x2="12" y2="12" />
+                                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                                </svg>
+                                <p>Loading agreements…</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Agreement Details</h3>
+                <button class="btn-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const tableBody = document.getElementById('tableBody');
+            const totalCount = document.getElementById('totalCount');
+            const latestDate = document.getElementById('latestDate');
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalClose = document.getElementById('modalClose');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+
+            let agreements = [];
+
+            window.downloadRecord = function(a) {
+                const content = JSON.stringify({
+                    provider_id: a.provider_id,
+                    full_name: a.full_name,
+                    agreement_version: a.agreement_version,
+                    signed_at: a.timestamp,
+                    ip_address: a.ip_address,
+                    user_agent: a.user_agent,
+                    record_id: a.record_id,
+                    note: 'Signed via Ayonic e-Signature system'
+                }, null, 2);
+                const blob = new Blob([content], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `signed_${(a.provider_id || 'unknown').replace(/[^a-z0-9]/gi, '_')}_${new Date(a.timestamp).toISOString().slice(0,10)}.json`;
+                link.click();
+                URL.revokeObjectURL(url);
+            };
+
+            async function loadAgreements() {
+                try {
+                    const res = await fetch('/api/agreements');
+                    agreements = await res.json();
+
+                    totalCount.textContent = agreements.length;
+
+                    if (agreements.length === 0) {
+                        tableBody.innerHTML = `
+              <tr><td colspan="6" class="empty-state">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <p>No signed agreements yet.</p>
+              </td></tr>`;
+                        latestDate.textContent = '—';
+                        return;
+                    }
+
+                    // Sort newest first
+                    agreements.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+                    latestDate.textContent = new Date(agreements[0].timestamp).toLocaleDateString('en-US', {
+                        month: 'short', day: 'numeric', year: 'numeric'
+                    });
+
+                    tableBody.innerHTML = agreements.map((a, i) => `
+            <tr data-index="${i}">
+              <td>${agreements.length - i}</td>
+              <td class="provider-id">${esc(a.provider_id)}</td>
+              <td>${esc(a.full_name || '—')}</td>
+              <td>${new Date(a.timestamp).toLocaleString('en-US', {
+                        year: 'numeric', month: 'short', day: 'numeric',
+                        hour: '2-digit', minute: '2-digit', second: '2-digit'
+                    })}</td>
+              <td class="ip-cell">${esc(a.ip_address || '—')}</td>
+              <td>${esc(a.agreement_version)}</td>
+              <td><button onclick="downloadRecord(agreements[${i}])" style="padding:6px 12px;font-size:0.72rem;font-weight:600;border:1px solid var(--primary);border-radius:6px;background:var(--primary-light);color:var(--primary);cursor:pointer;font-family:inherit;">&#8615; Download</button></td>
+            </tr>
+          `).join('');
+
+                } catch (err) {
+                    console.error('Failed to load agreements:', err);
+                    tableBody.innerHTML = `<tr><td colspan="6" class="empty-state"><p>Failed to load. Is the server running?</p></td></tr>`;
+                }
+            }
+
+            // Row click → show detail modal
+            tableBody.addEventListener('click', function (e) {
+                const row = e.target.closest('tr[data-index]');
+                if (!row) return;
+                const a = agreements[parseInt(row.dataset.index)];
+                if (!a) return;
+
+                modalTitle.textContent = `Agreement — ${a.provider_id}`;
+                modalBody.innerHTML = `
+          <div class="detail-grid">
+            <div class="detail-item">
+              <div class="label">Provider ID</div>
+              <div class="value">${esc(a.provider_id)}</div>
+            </div>
+            <div class="detail-item">
+              <div class="label">Full Name</div>
+              <div class="value">${esc(a.full_name || '—')}</div>
+            </div>
+            <div class="detail-item">
+              <div class="label">Agreement Version</div>
+              <div class="value">${esc(a.agreement_version)}</div>
+            </div>
+            <div class="detail-item">
+              <div class="label">Signed At (UTC)</div>
+              <div class="value">${new Date(a.timestamp).toLocaleString()}</div>
+            </div>
+            <div class="detail-item">
+              <div class="label">IP Address</div>
+              <div class="value" style="font-family:monospace">${esc(a.ip_address || '—')}</div>
+            </div>
+            <div class="detail-item">
+              <div class="label">Server Received</div>
+              <div class="value">${a.server_received_at ? new Date(a.server_received_at).toLocaleString() : '—'}</div>
+            </div>
+            <div class="detail-item">
+              <div class="label">Record File</div>
+              <div class="value" style="font-size:0.75rem">${esc(a._filename || '—')}</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="label">User Agent</div>
+            <div class="user-agent-box">${esc(a.user_agent)}</div>
+          </div>
+          <div class="signature-preview">
+            <div class="label">Signature</div>
+            ${a.signature_data ? `<img src="${esc(a.signature_data)}" alt="Signature" />` : '<p>No signature data</p>'}
+          </div>
+        `;
+                modalOverlay.classList.add('open');
+            });
+
+            // Close modal
+            modalClose.addEventListener('click', () => modalOverlay.classList.remove('open'));
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) modalOverlay.classList.remove('open');
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') modalOverlay.classList.remove('open');
+            });
+
+            function esc(str) {
+                const d = document.createElement('div');
+                d.textContent = str || '';
+                return d.innerHTML;
+            }
+
+            // ——— Document Management ———
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('fileInput');
+            const docList = document.getElementById('docList');
+            const docCount = document.getElementById('docCount');
+
+            dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.style.borderColor = 'var(--primary)'; dropZone.style.background = 'var(--primary-light)'; });
+            dropZone.addEventListener('dragleave', () => { dropZone.style.borderColor = 'var(--gray-300)'; dropZone.style.background = 'var(--gray-50)'; });
+            dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.style.borderColor = 'var(--gray-300)'; dropZone.style.background = 'var(--gray-50)'; uploadFiles(e.dataTransfer.files); });
+            fileInput.addEventListener('change', () => { if (fileInput.files.length) { uploadFiles(fileInput.files); fileInput.value = ''; } });
+
+            async function uploadFiles(files) {
+                const form = new FormData();
+                for (const f of files) form.append('documents', f);
+                try {
+                    const res = await fetch('/api/documents/upload', { method: 'POST', body: form });
+                    const data = await res.json();
+                    if (data.success) loadDocs();
+                    else alert(data.error || 'Upload failed');
+                } catch (e) { alert('Upload failed: ' + e.message); }
+            }
+
+            async function loadDocs() {
+                try {
+                    const res = await fetch('/api/documents');
+                    const docs = await res.json();
+                    docCount.innerHTML = `<span class="badge-dot"></span> ${docs.length} doc${docs.length !== 1 ? 's' : ''}`;
+                    if (docs.length === 0) { docList.innerHTML = '<p style="font-size:0.84rem;color:var(--gray-400);text-align:center;">No documents uploaded yet.</p>'; return; }
+                    docList.innerHTML = docs.map(d => `
+                        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:1px solid var(--gray-100);border-radius:var(--radius-sm);margin-bottom:8px;background:var(--white);">
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <span style="font-size:1.2rem;">📄</span>
+                                <div>
+                                    <div style="font-size:0.84rem;font-weight:600;color:var(--gray-800);">${esc(d.displayName)}</div>
+                                    <div style="font-size:0.72rem;color:var(--gray-400);">${(d.size / 1024).toFixed(0)} KB</div>
+                                </div>
+                            </div>
+                            <button onclick="deleteDoc('${esc(d.filename)}')" style="padding:6px 14px;font-size:0.72rem;font-weight:600;border:1px solid var(--gray-200);border-radius:6px;background:var(--gray-50);color:var(--gray-500);cursor:pointer;font-family:inherit;">Delete</button>
+                        </div>
+                    `).join('');
+                } catch (e) { console.error(e); }
+            }
+
+            window.deleteDoc = async function (filename) {
+                if (!confirm('Delete this document?')) return;
+                await fetch('/api/documents/' + filename, { method: 'DELETE' });
+                loadDocs();
+            };
+
+            loadDocs();
+            loadAgreements();
+        })();
+    </script>
+</body>
+
+</html>
